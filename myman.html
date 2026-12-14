@@ -206,56 +206,5 @@
         </div>
 
     </div>
-
-
-<script>
-function createOpportunity() {
-
-    const title = document.getElementById("oppTitle").value;
-    const company = document.getElementById("oppCompany").value;
-    const type = document.getElementById("oppType").value;
-    const location = document.getElementById("oppLocation").value;
-    const eligibility = document.getElementById("oppEligibility").value;
-
-    if (title === "" || company === "" || location === "") {
-        alert("Please fill all required fields.");
-        return;
-    }
-
-    fetch("http://localhost:8080/api/opportunities", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            title: title,
-            company: company,
-            type: type,
-            location: location,
-            eligibility: eligibility
-        })
-    })
-    .then(response => response.text())
-    .then(result => {
-
-        alert(result);
-
-        document.getElementById("oppTitle").value = "";
-        document.getElementById("oppCompany").value = "";
-        document.getElementById("oppLocation").value = "";
-        document.getElementById("oppEligibility").value = "";
-
-    })
-    .catch(error => {
-
-        alert("Could not connect to Java backend.");
-
-        console.log(error);
-
-    });
-}
-</script>
-
 </body>
 </html>
-```
